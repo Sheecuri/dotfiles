@@ -69,3 +69,22 @@ vim.api.nvim_create_autocmd("FileType", {
     end,
 })
 
+local autocmd = vim.api.nvim_create_autocmd
+local ui_helpers = vim.api.nvim_create_augroup("UiHelpers", { clear = true })
+
+-- disable buggy anims in completion windows
+vim.api.nvim_create_autocmd("User", {
+    group = ui_helpers,
+    pattern = "BlinkCmpMenuOpen",
+    callback = function()
+        vim.g.snacks_animate = false
+    end,
+})
+
+vim.api.nvim_create_autocmd("User", {
+    group = ui_helpers,
+    pattern = "BlinkCmpMenuClose",
+    callback = function()
+        vim.g.snacks_animate = true
+    end,
+})

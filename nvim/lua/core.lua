@@ -10,8 +10,8 @@ local undo_dir = vim.fn.stdpath("cache") .. "/undo/"
 vim.fn.mkdir(undo_dir, "p")
 vim.opt.undofile = true
 
--- vim.opt.clipboard = vim.env.SSH_TTY and "" or "unnamedplus" -- Sync with system clipboard
-vim.opt.clipboard:append("unnamedplus")
+vim.opt.clipboard = vim.env.SSH_TTY and "" or "unnamedplus" -- Sync with system clipboard
+-- vim.opt.clipboard:append("unnamedplus")
 
 -- Enable 24-bit RGB color support
 vim.opt.termguicolors = true
@@ -89,3 +89,12 @@ vim.api.nvim_create_autocmd({ "FocusGained", "BufEnter" }, {
 -- Show a column to visualize where the line length limit is
 -- TODO: can this be done project specific?
 vim.opt.colorcolumn = "200"
+
+-- Configure diagnostic display
+vim.diagnostic.config({
+    virtual_text = false, -- Disabled in favor of tiny-inline-diagnostic plugin
+    signs = true,
+    underline = true,
+    update_in_insert = false,
+    severity_sort = true,
+})

@@ -4,7 +4,7 @@ return {
 
     -- Configure ESLint to find the nearest config file
     settings = {
-        packageManager = "yarn",
+        packageManager = "pnpm",
         experimental = {
             useFlatConfig = true, -- Enable for eslint.config.js/mjs format
         },

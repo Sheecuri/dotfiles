@@ -32,7 +32,7 @@ return {
                 border = "rounded",
                 draw = {
                     columns = {
-                        { "label", "label_description", gap = 1 },
+                        { "label",     "label_description", gap = 1 },
                         { "kind_icon", "kind" },
                     },
                     treesitter = { "lsp" },
@@ -84,7 +84,7 @@ return {
                 },
                 lsp = {
                     min_keyword_length = 0, -- Number of characters to trigger provider
-                    score_offset = 0, -- Boost/penalize the score of the items
+                    score_offset = 0,       -- Boost/penalize the score of the items
                 },
                 path = {
                     min_keyword_length = 0,
