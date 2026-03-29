@@ -15,6 +15,7 @@ return {
         vtsls = {
             autoUseWorkspaceTsdk = true,
             tsserver = {
+                maxTsServerMemory = 16384,
                 globalPlugins = {
                     {
                         name = "@vue/typescript-plugin",

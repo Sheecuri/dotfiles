@@ -20,6 +20,7 @@ return require("lazy").setup({
         require("plugins/conform"),
         require("plugins/neotree"),
         require("plugins/which-key"),
+        require("plugins/godotdev"),
     }),
     lazy.lazily({
         require("lsp.debugger"),

@@ -1,4 +1,6 @@
 return {
+    cmd = { "node", "--max-old-space-size=16384", vim.fn.exepath("vscode-eslint-language-server"), "--stdio" },
+
     -- Enable ESLint to run in all JavaScript/TypeScript files
     filetypes = { "javascript", "javascriptreact", "javascript.jsx", "typescript", "typescriptreact", "typescript.tsx", "vue" },
 

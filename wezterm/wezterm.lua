@@ -3,7 +3,7 @@ local config = wezterm.config_builder()
 
 config.color_scheme = 'Catppuccin Mocha'
 config.font = wezterm.font('CaskaydiaCove NF')
-config.font_size = 14.0
+config.font_size = 12.0
 config.leader = { key = 'Space', mods = 'CTRL', timeout_milliseconds = 4000 }
 config.keys = {
     {
@@ -25,51 +25,6 @@ config.keys = {
         key    = 's',
         mods   = 'LEADER',
         action = wezterm.action.SplitHorizontal { domain = 'CurrentPaneDomain' }
-    },
-    {
-        key = '1',
-        mods = 'LEADER',
-        action = wezterm.action.ActivateTab(0)
-    },
-    {
-        key = '2',
-        mods = 'LEADER',
-        action = wezterm.action.ActivateTab(1)
-    },
-    {
-        key = '3',
-        mods = 'LEADER',
-        action = wezterm.action.ActivateTab(2)
-    },
-    {
-        key = '4',
-        mods = 'LEADER',
-        action = wezterm.action.ActivateTab(3)
-    },
-    {
-        key = '5',
-        mods = 'LEADER',
-        action = wezterm.action.ActivateTab(4)
-    },
-    {
-        key = '6',
-        mods = 'LEADER',
-        action = wezterm.action.ActivateTab(5)
-    },
-    {
-        key = '7',
-        mods = 'LEADER',
-        action = wezterm.action.ActivateTab(6)
-    },
-    {
-        key = '8',
-        mods = 'LEADER',
-        action = wezterm.action.ActivateTab(7)
-    },
-    {
-        key = '9',
-        mods = 'LEADER',
-        action = wezterm.action.ActivateTab(8)
     },
     {
         key = 'LeftArrow',
@@ -109,12 +64,12 @@ config.keys = {
     },
     {
         key    = 'h',
-        mods = 'CTRL|SHIFT',
+        mods   = 'CTRL|SHIFT',
         action = wezterm.action.SplitVertical { domain = 'CurrentPaneDomain' }
     },
     {
         key    = 's',
-        mods = 'CTRL|SHIFT',
+        mods   = 'CTRL|SHIFT',
         action = wezterm.action.SplitHorizontal { domain = 'CurrentPaneDomain' }
     },
     {
@@ -132,6 +87,24 @@ config.keys = {
         mods = 'CTRL|SHIFT',
         action = wezterm.action.ActivatePaneDirection 'Right'
     },
+    {
+        key = '{',
+        mods = 'CTRL|SHIFT',
+        action = wezterm.action.MoveTabRelative(-1)
+    },
+    {
+        key = '}',
+        mods = 'CTRL|SHIFT',
+        action = wezterm.action.MoveTabRelative(1)
+    },
 }
+
+for i = 1, 9 do
+    table.insert(config.keys, {
+        key = tostring(i),
+        mods = 'LEADER',
+        action = wezterm.action.ActivateTab(i - 1),
+    })
+end
 
 return config
