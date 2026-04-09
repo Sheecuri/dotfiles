@@ -9,6 +9,31 @@ return {
         "mfussenegger/nvim-dap",
     },
     config = function()
+        --- Walk upward from the cursor to find the nearest it/test/describe name.
+        --- Returns a regex-escaped pattern suitable for Jest's --testNamePattern.
+        local function get_test_name_at_cursor()
+            local line = vim.fn.line(".")
+            local patterns = {
+                "^%s*it%(%s*['\"](.+)['\"]",
+                "^%s*it%.only%(%s*['\"](.+)['\"]",
+                "^%s*test%(%s*['\"](.+)['\"]",
+                "^%s*test%.only%(%s*['\"](.+)['\"]",
+                "^%s*describe%(%s*['\"](.+)['\"]",
+                "^%s*describe%.only%(%s*['\"](.+)['\"]",
+            }
+            while line > 0 do
+                local text = vim.fn.getline(line)
+                for _, pat in ipairs(patterns) do
+                    local match = text:match(pat)
+                    if match then
+                        return match
+                    end
+                end
+                line = line - 1
+            end
+            return nil
+        end
+
         local path = vim.fn.expand("%")
         local test_type
         if path:find("/integration/") then
@@ -26,7 +51,7 @@ return {
                 port = "${port}",
                 executable = {
                     command = "node",
-                    args = { "/home/patrick/.local/share/nvim/mason/packages/js-debug-adapter/js-debug/src/dapDebugServer.js", "${port}" },
+                    args = { vim.fn.stdpath("data") .. "/mason/packages/js-debug-adapter/js-debug/src/dapDebugServer.js", "${port}" },
                 }
             }
             require("dap").configurations[language] = {
@@ -42,6 +67,32 @@ return {
                         "--config=apps/server/test/" .. test_type .. "/jest.config.ts",
                         "${file}"
                     },
+                    rootPath = "${workspaceFolder}",
+                    cwd = "${workspaceFolder}",
+                    console = "integratedTerminal",
+                    internalConsoleOptions = "neverOpen",
+                },
+                {
+                    type = "pwa-node",
+                    request = "launch",
+                    name = "Debug Jest (cursor)",
+                    runtimeExecutable = "node",
+                    runtimeArgs = function()
+                        local test_name = get_test_name_at_cursor()
+                        if not test_name then
+                            vim.notify("No test found at cursor", vim.log.levels.WARN)
+                            return {}
+                        end
+                        local args = {
+                            "./node_modules/jest/bin/jest.js",
+                            "--runInBand",
+                            "--config=apps/server/test/" .. test_type .. "/jest.config.ts",
+                            "--testNamePattern",
+                            test_name,
+                            vim.fn.expand("%"),
+                        }
+                        return args
+                    end,
                     rootPath = "${workspaceFolder}",
                     cwd = "${workspaceFolder}",
                     console = "integratedTerminal",

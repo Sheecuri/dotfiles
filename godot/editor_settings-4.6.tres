@@ -13,6 +13,7 @@ interface/theme/accent_color = Color(0.337, 0.62, 1, 1)
 interface/theme/contrast = 0.3
 filesystem/directories/default_project_path = "/home/patrickm/private/projects/godot"
 filesystem/quick_open_dialog/instant_preview = true
+filesystem/quick_open_dialog/enable_fuzzy_matching = false
 text_editor/theme/highlighting/symbol_color = Color(0.67, 0.79, 1, 1)
 text_editor/theme/highlighting/keyword_color = Color(1, 0.44, 0.52, 1)
 text_editor/theme/highlighting/control_flow_keyword_color = Color(1, 0.55, 0.8, 1)
@@ -50,8 +51,8 @@ text_editor/external/exec_flags = "--server {project}/server.pipe --remote-send 
 text_editor/external/use_external_editor = true
 editors/3d_gizmos/gizmo_settings/bone_axis_length = 0.1
 editors/animation/default_animation_step = 0.033333335
+run/window_placement/rect = 3
 network/connection/network_mode = 1
-project_manager/sorting_order = 3
 project_manager/default_renderer = "gl_compatibility"
 editors/grid_map/palette_min_width = 230
 export/android/debug_keystore = "/home/patrickm/.local/share/godot/keystores/debug.keystore"
@@ -69,6 +70,7 @@ _export_template_download_directory = ""
 _default_feature_profile = ""
 _script_setup_templates_dictionary = {
 "Area2D": "0ObjectEmpty",
+"AudioStreamPlayer": "0NodeDefault",
 "Bullet": "0NodeDefault",
 "CPUParticles2D": "0NodeDefault",
 "CanvasLayer": "0NodeDefault",
@@ -82,6 +84,7 @@ _script_setup_templates_dictionary = {
 "Node": "0ObjectEmpty",
 "Node2D": "0ObjectEmpty",
 "Object": "0ObjectEmpty",
+"PanelContainer": "0NodeDefault",
 "Path2D": "0NodeDefault",
 "Polygon2D": "0NodeDefault",
 "R": "0ObjectEmpty",
@@ -97,6 +100,7 @@ _script_setup_templates_dictionary = {
 "Sprite2D": "0NodeDefault",
 "StaticBody2D": "0NodeDefault",
 "TextureButton": "0NodeDefault",
+"TextureRect": "0NodeDefault",
 "res://features/player/states/player_state.gd": "0ObjectEmpty",
 "res://systems/state_machine/state.gd": "0ObjectEmpty"
 }
@@ -111,6 +115,7 @@ godot_neovim/neovim_clean = true
 godot_neovim/timeoutlen = 1000
 network/language_server/show_native_symbols_in_editor = true
 network/language_server/use_thread = true
+network/debug_adapter/sync_breakpoints = true
 shortcuts = [{
 "name": "spatial_editor/viewport_zoom_modifier_1",
 "shortcuts": [SubResource("InputEventKey_ae8vl")]

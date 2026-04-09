@@ -44,7 +44,7 @@ vim.opt.ignorecase = true
 vim.opt.smartcase = true
 
 -- Highlight the current line
-vim.opt.cursorline = true
+vim.opt.cursorline = false
 
 -- Wrap lines at convenient points
 vim.opt.linebreak = true

@@ -4,10 +4,53 @@ return {
         'nvim-tree/nvim-web-devicons'
     },
     config = function()
+        local colors = {
+            fg     = '#bac2de',
+            gray   = '#cdd6f4',
+            black  = '#11111b',
+            red    = '#f38ba8',
+            green  = '#a6e3a1',
+            blue   = '#89b4fa',
+            yellow = '#f9e2af',
+        }
+
+        local transparent_theme = {
+            normal = {
+                a = { bg = colors.gray, fg = colors.black, gui = 'bold' },
+                b = { bg = 'NONE', fg = colors.fg },
+                c = { bg = 'NONE', fg = colors.gray },
+            },
+            insert = {
+                a = { bg = colors.blue, fg = colors.black, gui = 'bold' },
+                b = { bg = 'NONE', fg = colors.fg },
+                c = { bg = 'NONE', fg = colors.gray },
+            },
+            visual = {
+                a = { bg = colors.yellow, fg = colors.black, gui = 'bold' },
+                b = { bg = 'NONE', fg = colors.fg },
+                c = { bg = 'NONE', fg = colors.gray },
+            },
+            replace = {
+                a = { bg = colors.red, fg = colors.black, gui = 'bold' },
+                b = { bg = 'NONE', fg = colors.fg },
+                c = { bg = 'NONE', fg = colors.gray },
+            },
+            command = {
+                a = { bg = colors.green, fg = colors.black, gui = 'bold' },
+                b = { bg = 'NONE', fg = colors.fg },
+                c = { bg = 'NONE', fg = colors.gray },
+            },
+            inactive = {
+                a = { bg = 'NONE', fg = colors.gray },
+                b = { bg = 'NONE', fg = colors.gray },
+                c = { bg = 'NONE', fg = colors.gray },
+            },
+        }
+
         require("lualine").setup {
             options = {
                 icons_enabled = true,
-                theme = "auto",
+                theme = transparent_theme,
                 component_separators = { left = "", right = "" },
                 section_separators = { left = "", right = "" },
                 disabled_filetypes = {

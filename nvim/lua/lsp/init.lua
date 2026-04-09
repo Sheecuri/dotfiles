@@ -10,7 +10,11 @@ return {
     config = function()
         require("neoconf").setup()
         require("lazydev").setup()
-        require("mason").setup()
+        require("mason").setup({
+            ui = {
+                border = "rounded",
+            },
+        })
 
         vim.api.nvim_create_autocmd('LspAttach', {
             desc = 'LSP actions',

@@ -7,7 +7,6 @@ return require("lazy").setup({
         require("plugins/harpoon"),
         require("plugins/lazydev"),
         require("plugins/snacks"),
-        require("plugins/smear_cursor"),
     }),
     lazy.on_buf_read({
         require("lsp"),
@@ -18,7 +17,6 @@ return require("lazy").setup({
         require("plugins/markdown-renderer"),
         require("plugins/fugitive"),
         require("plugins/conform"),
-        require("plugins/neotree"),
         require("plugins/which-key"),
         require("plugins/godotdev"),
     }),
@@ -28,6 +26,8 @@ return require("lazy").setup({
         require("plugins/trouble"),
         require("plugins/tsc"),
         require("plugins/tiny-inline-diagnostic"),
+        require("plugins/nvim-origami"),
+        require("plugins/outline"),
     }),
     lazy.on_insert_enter({
         require("plugins/blink"),
