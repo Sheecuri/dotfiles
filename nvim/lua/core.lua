@@ -91,6 +91,17 @@ vim.api.nvim_create_autocmd({ "FocusGained", "BufEnter" }, {
 vim.opt.colorcolumn = "200"
 
 -- Configure diagnostic display
+-- Enable treesitter highlighting for languages with bundled queries
+vim.api.nvim_create_autocmd("FileType", {
+    callback = function(args)
+        local lang = vim.treesitter.language.get_lang(args.match) or args.match
+        if pcall(vim.treesitter.language.add, lang)
+            and vim.treesitter.query.get(lang, "highlights") then
+            pcall(vim.treesitter.start, args.buf, lang)
+        end
+    end,
+})
+
 vim.diagnostic.config({
     virtual_text = false, -- Disabled in favor of tiny-inline-diagnostic plugin
     signs = true,

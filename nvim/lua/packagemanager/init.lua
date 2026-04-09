@@ -10,7 +10,6 @@ return require("lazy").setup({
     }),
     lazy.on_buf_read({
         require("lsp"),
-        require("plugins/treesitter"),
         require("plugins/todo-comments"),
         require("plugins/gitsigns"),
         require("plugins/statusline"),
