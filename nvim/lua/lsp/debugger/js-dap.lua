@@ -44,16 +44,19 @@ return {
             test_type = "undefined"
         end
 
-        for _, language in ipairs({ "typescript", "javascript", "vue", "svelte" }) do
-            require("dap").adapters["pwa-node"] = {
-                type = "server",
-                host = "localhost",
-                port = "${port}",
-                executable = {
-                    command = "node",
-                    args = { vim.fn.stdpath("data") .. "/mason/packages/js-debug-adapter/js-debug/src/dapDebugServer.js", "${port}" },
-                }
+        local js_debug_adapter = {
+            type = "server",
+            host = "localhost",
+            port = "${port}",
+            executable = {
+                command = "node",
+                args = { vim.fn.stdpath("data") .. "/mason/packages/js-debug-adapter/js-debug/src/dapDebugServer.js", "${port}" },
             }
+        }
+        require("dap").adapters["pwa-node"] = js_debug_adapter
+        require("dap").adapters["pwa-chrome"] = js_debug_adapter
+
+        for _, language in ipairs({ "typescript", "javascript", "vue", "svelte" }) do
             require("dap").configurations[language] = {
                 {
                     type = "pwa-node",
@@ -125,7 +128,7 @@ return {
                     type = "pwa-chrome",
                     name = "Launch Chrome to debug client",
                     request = "launch",
-                    url = "http://localhost:5173",
+                    url = "http://localhost:8181",
                     sourceMaps = true,
                     protocol = "inspector",
                     port = 9222,

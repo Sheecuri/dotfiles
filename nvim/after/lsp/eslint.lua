@@ -27,7 +27,7 @@ return {
         -- Additional options to help find the right config
         validate = "on",
         rulesCustomizations = {},
-        run = "onType",
+        run = "onSave",
         problems = {
             shortenToSingleLine = false
         },

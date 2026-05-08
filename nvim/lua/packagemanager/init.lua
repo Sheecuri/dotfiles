@@ -18,7 +18,6 @@ return require("lazy").setup({
         require("plugins/fugitive"),
         require("plugins/conform"),
         require("plugins/which-key"),
-        require("plugins/godotdev"),
     }),
     lazy.lazily({
         require("lsp.debugger"),
@@ -28,6 +27,7 @@ return require("lazy").setup({
         require("plugins/tiny-inline-diagnostic"),
         require("plugins/nvim-origami"),
         require("plugins/outline"),
+        require("plugins/godotdev"),
     }),
     lazy.on_insert_enter({
         require("plugins/blink"),

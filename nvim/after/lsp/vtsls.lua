@@ -8,9 +8,17 @@ return {
         "typescript.tsx",
         "vue",
     },
-    root_markers = {
-        "tsconfig.json", "package.json", "jsconfig.json", ".git"
-    },
+    root_dir = function(bufnr, on_dir)
+        local fname = vim.api.nvim_buf_get_name(bufnr)
+        local found = vim.fs.find({ "tsconfig.json", "jsconfig.json" }, {
+            upward = true,
+            path = vim.fs.dirname(fname),
+            stop = vim.fn.expand("~"), -- never walk past $HOME
+        })[1]
+        if found then
+            on_dir(vim.fs.dirname(found))
+        end
+    end,
     settings = {
         vtsls = {
             autoUseWorkspaceTsdk = true,
