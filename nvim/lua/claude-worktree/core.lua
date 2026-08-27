@@ -24,6 +24,11 @@ local defaults = {
     terminal = {
         win = { position = "float", width = 0.9, height = 0.9, border = "rounded" },
     },
+    --- What the picker puts in the name column: "session" uses the name the
+    --- session carries in Claude Code (the one you can rename to an MR title)
+    --- and falls back to the directory name; "worktree" always uses the
+    --- directory name.
+    label = "session", ---@type "session"|"worktree"
     --- Also list hand-made worktrees outside `.claude/worktrees`. The main
     --- worktree is always shown. Toggleable at runtime with <a-o> in the picker.
     include_other = false,
@@ -104,6 +109,7 @@ end
 ---@class ClaudeWorktree.Item
 ---@field path string
 ---@field name string        path relative to `.claude/worktrees`, or the dir name
+---@field label string       what the picker shows: the session name when there is one
 ---@field branch? string
 ---@field head? string
 ---@field detached? boolean
@@ -155,9 +161,18 @@ function M.list(root)
             end
 
             local name = managed and wt.path:sub(#prefix + 1) or vim.fs.basename(wt.path)
+            -- Worktree directory names age badly ("mr9591"); the session name is
+            -- the one you renamed to something you still recognise. The root
+            -- keeps its directory name — it is an anchor, not a task.
+            local label = name
+            if M.config.label ~= "worktree" and not is_root and job and job.name and job.name ~= "" then
+                label = job.name
+            end
+
             items[#items + 1] = {
                 path = wt.path,
                 name = name,
+                label = label,
                 root = is_root,
                 branch = wt.branch,
                 head = wt.head,
@@ -196,7 +211,7 @@ function M.list(root)
         if ta ~= tb then
             return ta > tb
         end
-        return a.name < b.name
+        return a.label < b.label
     end)
     return items
 end
@@ -400,7 +415,7 @@ function M.delete(item, on_done)
                 end
             end
             stats.cache[item.path] = nil
-            Snacks.notify.info("Removed " .. item.name)
+            Snacks.notify.info("Removed " .. item.label)
             if on_done then
                 on_done()
             end

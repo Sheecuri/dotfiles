@@ -19,7 +19,7 @@ local preview_cache = {}
 ---@param base string
 ---@return string[]
 function M.preview_lines(item, base)
-    local key = item.path .. "@" .. (item.head or "") .. "@" .. item.status
+    local key = table.concat({ item.path, item.head or "", item.status, item.label }, "@")
     if preview_cache[key] then
         return preview_cache[key]
     end
@@ -32,6 +32,9 @@ function M.preview_lines(item, base)
         end
     end
 
+    if item.label ~= item.name then
+        add("Session", item.label)
+    end
     add("Worktree", item.root and (item.name .. "   (main worktree)") or item.name)
     add("Branch", item.branch or ("(detached at " .. (item.head or ""):sub(1, 8) .. ")"))
     add("Path", vim.fn.fnamemodify(item.path, ":~"))
@@ -47,8 +50,8 @@ function M.preview_lines(item, base)
 
     if item.job then
         local job = item.job
-        add("Session", ("%s   %s"):format(core.STATUS[item.status].label, job.detail or ""))
-        add("Job", ("%s   %s"):format(job.id, job.name or ""))
+        add("State", ("%s   %s"):format(core.STATUS[item.status].label, job.detail or ""))
+        add("Job", job.id)
         if job.tokens then
             add("Tokens", tostring(job.tokens))
         end
@@ -57,7 +60,7 @@ function M.preview_lines(item, base)
             add("Task", #first > 200 and (first:sub(1, 200) .. "…") or first)
         end
     else
-        add("Session", core.STATUS[item.status].label)
+        add("State", core.STATUS[item.status].label)
     end
     if item.locked then
         add("Lock", ("pid %s%s"):format(item.pid or "?", item.stale_lock and "  (stale)" or "  (running)"))
@@ -100,9 +103,9 @@ function M.format(item)
 
     ret[#ret + 1] = { item.current and "▸" or " ", "Special" }
     ret[#ret + 1] = { " " .. status.icon .. " ", status.hl }
-    local label = item.root and (item.name .. " (root)") or item.name
+    local label = item.root and (item.label .. " (root)") or item.label
     local label_hl = item.root and "Directory" or (item.managed and "Title" or "NonText")
-    ret[#ret + 1] = { align(label, 34, { truncate = true }), label_hl }
+    ret[#ret + 1] = { align(label, 40, { truncate = true }), label_hl }
     ret[#ret + 1] = { " " }
     ret[#ret + 1] = { align(item.branch or "(detached)", 30, { truncate = true }), "Special" }
 
@@ -155,7 +158,7 @@ function M.open(opts)
         format = M.format,
         preview = function(ctx)
             ctx.preview:reset()
-            ctx.preview:set_title(ctx.item.name)
+            ctx.preview:set_title(ctx.item.label)
             ctx.preview:set_lines(M.preview_lines(ctx.item, base))
             ctx.preview:highlight({ ft = "git" })
         end,

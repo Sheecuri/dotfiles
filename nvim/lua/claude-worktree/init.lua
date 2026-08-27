@@ -70,7 +70,7 @@ function M.waiting()
     core.switch(blocked[1].path)
     local detail = blocked[1].job and blocked[1].job.detail
     if detail then
-        Snacks.notify.warn(detail, { title = blocked[1].name })
+        Snacks.notify.warn(detail, { title = blocked[1].label })
     end
 end
 

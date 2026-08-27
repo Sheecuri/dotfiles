@@ -7,12 +7,18 @@ Ein Picker über alle Claude-Worktrees des aktuellen Repos, sortiert nach
 "was will was von mir": Sessions, die auf eine Antwort warten, stehen oben.
 
 ```
-  ○ core (root)               master
-▸ ▲ diagnose-weekly-overtime  worktree-diagnose-weekly    -4    *2  mach das selbst, ich brauch den Fix schnell
-  ● refactor-invoices         worktree-refactor-invoices  +7   -12  running tests
-  ✓ resolve-zod-merge         redo-zod-merge              +3   -42  Resolved both merge conflicts in …
-  ○ NR-hours-threshold        worktree-NR-hours           -20   *7
+  ○ core (root)                             master
+▸ ▲ Draft: chore: strictNullChecks [PLT-21] chore/NR-11697/strictNullChe…  +41  -535  *9  Kann weg falls es nicht …
+  ● feat(payroll): Monatsabschluss [NR-8445] worktree-monthly-close-recor… +18   -16      running tests
+  ✓ chore: strictFunctionTypes [PLT-19]     chore/NR-11698/strict-functi…  +23   -16      MR #9591: 3 CI failures …
+  ○ NR-hours-threshold-weekly-daily         worktree-NR-hours-threshold-…       -28  *7
 ```
+
+In der Namensspalte steht der **Name der Session**, nicht der des Verzeichnisses
+— also genau das, worauf du die Session in Claude Code umbenannt hast (z. B. den
+MR-Titel). Worktrees ohne laufende oder vergangene Session behalten ihren
+Verzeichnisnamen, wie `NR-hours-threshold-weekly-daily` oben. Beides ist
+durchsuchbar, und die Preview zeigt immer beide Namen.
 
 Der Haupt-Worktree steht immer als erste Zeile in der Liste — er ist das Ziel,
 in das alles zurückgemergt wird, und eine Session, die ihren Worktree wieder
@@ -21,6 +27,7 @@ sortiert.
 
 | Spalte | Bedeutung |
 | --- | --- |
+| Name | Name der Session, sonst des Verzeichnisses (`label = "worktree"` dreht das um) |
 | `(root)` | der Haupt-Worktree, immer sichtbar, immer oben |
 | `▸` | der Worktree, in dem Neovim gerade steht |
 | `▲` | Session ist **blocked** — wartet auf dich |
@@ -69,6 +76,7 @@ Im Picker:
 require("claude-worktree").setup({
     dir = ".claude/worktrees",   -- wo Claude Code seine Worktrees ablegt
     branch_prefix = "worktree-", -- Branchname = prefix .. name
+    label = "session",           -- Namensspalte: "session" (Fallback Verzeichnis) oder "worktree"
     base_ref = nil,              -- nil: liest `worktree.baseRef` aus Claudes settings.json
     launch_on_create = true,     -- nach dem Anlegen direkt eine Session starten
     claude_cmd = "claude",
