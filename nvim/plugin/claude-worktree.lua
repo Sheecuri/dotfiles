@@ -49,9 +49,12 @@ if not vim.g.claude_worktree_no_default_keymaps then
     }
     for _, map in ipairs(maps) do
         local lhs, rhs, desc = map[1], map[2], map[3]
-        -- mapcheck() does not expand <leader>, so do it here before asking
+        -- maparg(), not mapcheck(): mapcheck() also reports a hit when a
+        -- *shorter* mapping is a prefix of what we ask about, and a config that
+        -- maps <Space> to <Nop> would make every leader key look taken.
+        -- maparg() does not expand <leader>, so do that here.
         local probe = lhs:gsub("<leader>", vim.g.mapleader or "\\")
-        if vim.fn.mapcheck(probe, "n") == "" then
+        if vim.tbl_isempty(vim.fn.maparg(probe, "n", false, true)) then
             vim.keymap.set("n", lhs, function()
                 rhs("")
             end, { desc = desc })
