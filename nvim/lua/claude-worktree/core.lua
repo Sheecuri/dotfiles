@@ -24,6 +24,14 @@ local defaults = {
     terminal = {
         win = { position = "float", width = 0.9, height = 0.9, border = "rounded" },
     },
+    --- Finding the tmux window that runs Claude for a repo.
+    tmux = {
+        cmd = "tmux",
+        --- pane_current_command that identifies a running Claude. Checked first.
+        process = "claude",
+        --- Window name, used when no Claude is running and for new windows.
+        window = "claude",
+    },
     --- What the picker puts in the name column: "session" uses the name the
     --- session carries in Claude Code (the one you can rename to an MR title)
     --- and falls back to the directory name; "worktree" always uses the

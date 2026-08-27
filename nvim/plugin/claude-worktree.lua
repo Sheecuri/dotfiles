@@ -16,6 +16,9 @@ local subcommands = {
     waiting = function()
         require("claude-worktree").waiting()
     end,
+    tmux = function()
+        require("claude-worktree").tmux()
+    end,
     prune = function()
         require("claude-worktree").prune()
     end,
@@ -46,6 +49,7 @@ if not vim.g.claude_worktree_no_default_keymaps then
         { "<leader>gc", subcommands.open, "Claude Worktrees" },
         { "<leader>gC", subcommands.new, "Claude Worktree: new" },
         { "<leader>ga", subcommands.waiting, "Claude Worktree: waiting for me" },
+        { "<leader>gt", subcommands.tmux, "Claude Worktree: tmux window" },
     }
     for _, map in ipairs(maps) do
         local lhs, rhs, desc = map[1], map[2], map[3]

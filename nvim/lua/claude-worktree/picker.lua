@@ -189,6 +189,26 @@ function M.open(opts)
                     core.claude(item)
                 end,
             },
+            cw_tmux = {
+                desc = "Jump to the tmux window running Claude",
+                action = function(p, item)
+                    if not item then
+                        return
+                    end
+                    p:close()
+                    require("claude-worktree").tmux(item)
+                end,
+            },
+            cw_tmux_session = {
+                desc = "Open this session in a new tmux window",
+                action = function(p, item)
+                    if not item then
+                        return
+                    end
+                    p:close()
+                    require("claude-worktree.tmux").open_session(item)
+                end,
+            },
             cw_create = {
                 desc = "New Claude worktree",
                 action = function(p)
@@ -225,6 +245,8 @@ function M.open(opts)
                 keys = {
                     ["<a-v>"] = { "cw_diff", mode = { "i", "n" } },
                     ["<a-c>"] = { "cw_claude", mode = { "i", "n" } },
+                    ["<a-t>"] = { "cw_tmux", mode = { "i", "n" } },
+                    ["<a-s>"] = { "cw_tmux_session", mode = { "i", "n" } },
                     ["<a-n>"] = { "cw_create", mode = { "i", "n" } },
                     ["<a-x>"] = { "cw_delete", mode = { "i", "n" } },
                     ["<a-o>"] = { "cw_toggle_other", mode = { "i", "n" } },

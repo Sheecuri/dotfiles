@@ -47,6 +47,7 @@ Mit `vim.g.claude_worktree_no_default_keymaps = true` komplett abschalten.
 | `<leader>gc` | Picker öffnen |
 | `<leader>gC` | neuen Claude-Worktree anlegen |
 | `<leader>ga` | direkt in die Session springen, die auf dich wartet |
+| `<leader>gt` | ins tmux-Window mit Claude springen (nutzt das aktuelle Verzeichnis) |
 
 Im Picker:
 
@@ -56,6 +57,8 @@ Im Picker:
 | `<a-v>` | Diff gegen den Base-Ref ansehen (diffview) |
 | `<a-c>` | Claude-Session dort öffnen / mit `--resume` fortsetzen |
 | `<a-n>` | neuer Worktree |
+| `<a-t>` | ins tmux-Window springen, in dem Claude für dieses Repo läuft |
+| `<a-s>` | diese Session in einem neuen tmux-Window öffnen (`--resume`) |
 | `<a-x>` | Worktree entfernen (optional samt Branch) |
 | `<a-o>` | zusätzlich handgemachte Worktrees anzeigen |
 
@@ -83,6 +86,33 @@ require("claude-worktree").setup({
     terminal = { win = { position = "float", width = 0.9, height = 0.9, border = "rounded" } },
     include_other = false,       -- zusätzlich handgemachte Worktrees listen (Root ist immer dabei)
 })
+```
+
+## tmux
+
+Bei einer tmux-Session pro Repo mit einem eigenen Claude-Window bringt dich
+`<a-t>` (im Picker) bzw. `<leader>gt` (aus dem aktuellen Verzeichnis, also auch
+direkt aus oil) dorthin.
+
+Gesucht wird nicht nach einem festen Window-Index, sondern nach einem Pane, in
+dem tatsächlich `claude` läuft und dessen cwd im Repo liegt; der Window-Name ist
+nur der Fallback. Beides muss **im Repo** liegen — eine tmux-Session kann Panes
+mehrerer Repos enthalten, und dann gehört ihr „claude"-Window dem falschen. Im
+Zweifel findet das Plugin lieber nichts und bietet an, ein Window anzulegen.
+
+Was nicht geht: die *bestimmte* Session im schon laufenden Claude-TUI
+auswählen. Das TUI verwaltet seine Job-Liste selbst und es gibt keinen
+CLI-Einstiegspunkt dafür — `<a-t>` bringt dich ans Window, die Session wählst du
+dort. Wenn du deterministisch in genau einer Unterhaltung landen willst, nimm
+`<a-s>`: das öffnet ein neues tmux-Window mit `claude --resume <sessionId>` im
+Worktree.
+
+```lua
+tmux = {
+    cmd = "tmux",
+    process = "claude",  -- pane_current_command, das ein laufendes Claude erkennt
+    window = "claude",   -- Window-Name als Fallback und für neue Windows
+},
 ```
 
 ## Wie der Status zustande kommt

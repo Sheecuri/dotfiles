@@ -38,6 +38,27 @@ function M.switch(path)
     require("claude-worktree.core").switch(path)
 end
 
+--- Jump to the tmux window running Claude for this repo. Without an argument
+--- it uses the current working directory, so it works straight from oil.
+--- Offers to open a window when the repo has none.
+---@param item? ClaudeWorktree.Item|{path:string}
+function M.tmux(item)
+    local tmux = require("claude-worktree.tmux")
+    item = item or { path = vim.fs.normalize(vim.uv.cwd() or ".") }
+
+    local jumped = tmux.jump(item.path)
+    if jumped ~= false then
+        return -- jumped, or already reported why it could not
+    end
+    vim.ui.select({ "Open a Claude window here", "Cancel" }, {
+        prompt = "No tmux window running Claude for this repo.",
+    }, function(choice)
+        if choice == "Open a Claude window here" then
+            tmux.open_session(item)
+        end
+    end)
+end
+
 --- Drop administrative files of worktrees whose directory is gone.
 function M.prune()
     require("claude-worktree.core").prune()
