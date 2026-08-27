@@ -24,8 +24,8 @@ local defaults = {
     terminal = {
         win = { position = "float", width = 0.9, height = 0.9, border = "rounded" },
     },
-    --- Also list worktrees outside `.claude/worktrees` (the main worktree and
-    --- hand-made ones). Toggleable at runtime with <c-a> in the picker.
+    --- Also list hand-made worktrees outside `.claude/worktrees`. The main
+    --- worktree is always shown. Toggleable at runtime with <a-o> in the picker.
     include_other = false,
 }
 
@@ -109,6 +109,7 @@ end
 ---@field detached? boolean
 ---@field prunable? boolean
 ---@field managed boolean    lives under `.claude/worktrees`
+---@field root boolean       the main worktree, always listed
 ---@field current boolean    the editor is currently in it
 ---@field locked? boolean
 ---@field pid? number
@@ -131,7 +132,11 @@ function M.list(root)
     local items = {} ---@type ClaudeWorktree.Item[]
     for _, wt in ipairs(raw) do
         local managed = wt.path:sub(1, #prefix) == prefix
-        if managed or M.config.include_other then
+        -- The main worktree is always listed: it is the branch everything gets
+        -- merged back into, and a session that leaves a worktree again reports
+        -- its state from here.
+        local is_root = wt.path == root
+        if managed or is_root or M.config.include_other then
             local pid = wt.lock_reason and tonumber(wt.lock_reason:match("%(pid%s+(%d+)"))
             local live = pid_alive(pid)
             local job = by_path[jobs.encode(wt.path)]
@@ -149,9 +154,11 @@ function M.list(root)
                 status = "done"
             end
 
+            local name = managed and wt.path:sub(#prefix + 1) or vim.fs.basename(wt.path)
             items[#items + 1] = {
                 path = wt.path,
-                name = managed and wt.path:sub(#prefix + 1) or vim.fs.basename(wt.path),
+                name = name,
+                root = is_root,
                 branch = wt.branch,
                 head = wt.head,
                 detached = wt.detached,
@@ -165,7 +172,7 @@ function M.list(root)
                 job = job,
                 status = status,
                 text = table.concat({
-                    wt.path:sub(#prefix + 1),
+                    name,
                     wt.branch or "",
                     job and job.name or "",
                     job and job.detail or "",
@@ -176,6 +183,10 @@ function M.list(root)
     end
 
     table.sort(items, function(a, b)
+        -- the root is an anchor, not a task: it stays in a fixed spot on top
+        if a.root ~= b.root then
+            return a.root == true
+        end
         local oa, ob = STATUS[a.status].order, STATUS[b.status].order
         if oa ~= ob then
             return oa < ob
@@ -355,6 +366,10 @@ end
 ---@param item ClaudeWorktree.Item
 ---@param on_done? fun()
 function M.delete(item, on_done)
+    if item.root then
+        Snacks.notify.warn("That is the main worktree, not a Claude one")
+        return
+    end
     if item.current then
         Snacks.notify.warn("Refusing to remove the worktree you are in")
         return

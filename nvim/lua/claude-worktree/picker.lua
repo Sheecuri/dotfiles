@@ -32,7 +32,7 @@ function M.preview_lines(item, base)
         end
     end
 
-    add("Worktree", item.name)
+    add("Worktree", item.root and (item.name .. "   (main worktree)") or item.name)
     add("Branch", item.branch or ("(detached at " .. (item.head or ""):sub(1, 8) .. ")"))
     add("Path", vim.fn.fnamemodify(item.path, ":~"))
 
@@ -100,7 +100,9 @@ function M.format(item)
 
     ret[#ret + 1] = { item.current and "▸" or " ", "Special" }
     ret[#ret + 1] = { " " .. status.icon .. " ", status.hl }
-    ret[#ret + 1] = { align(item.name, 34, { truncate = true }), item.managed and "Title" or "NonText" }
+    local label = item.root and (item.name .. " (root)") or item.name
+    local label_hl = item.root and "Directory" or (item.managed and "Title" or "NonText")
+    ret[#ret + 1] = { align(label, 34, { truncate = true }), label_hl }
     ret[#ret + 1] = { " " }
     ret[#ret + 1] = { align(item.branch or "(detached)", 30, { truncate = true }), "Special" }
 
@@ -206,7 +208,7 @@ function M.open(opts)
                 end,
             },
             cw_toggle_other = {
-                desc = "Toggle non-Claude worktrees",
+                desc = "Toggle hand-made worktrees",
                 action = function(p)
                     core.config.include_other = not core.config.include_other
                     pcall(function()

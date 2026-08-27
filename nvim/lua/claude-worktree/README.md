@@ -7,14 +7,21 @@ Ein Picker über alle Claude-Worktrees des aktuellen Repos, sortiert nach
 "was will was von mir": Sessions, die auf eine Antwort warten, stehen oben.
 
 ```
+  ○ core (root)               master
 ▸ ▲ diagnose-weekly-overtime  worktree-diagnose-weekly    -4    *2  mach das selbst, ich brauch den Fix schnell
   ● refactor-invoices         worktree-refactor-invoices  +7   -12  running tests
   ✓ resolve-zod-merge         redo-zod-merge              +3   -42  Resolved both merge conflicts in …
   ○ NR-hours-threshold        worktree-NR-hours           -20   *7
 ```
 
+Der Haupt-Worktree steht immer als erste Zeile in der Liste — er ist das Ziel,
+in das alles zurückgemergt wird, und eine Session, die ihren Worktree wieder
+verlässt, meldet ihren Status von dort. Alles darunter ist nach Status
+sortiert.
+
 | Spalte | Bedeutung |
 | --- | --- |
+| `(root)` | der Haupt-Worktree, immer sichtbar, immer oben |
 | `▸` | der Worktree, in dem Neovim gerade steht |
 | `▲` | Session ist **blocked** — wartet auf dich |
 | `●` | Session arbeitet gerade |
@@ -43,7 +50,7 @@ Im Picker:
 | `<a-c>` | Claude-Session dort öffnen / mit `--resume` fortsetzen |
 | `<a-n>` | neuer Worktree |
 | `<a-x>` | Worktree entfernen (optional samt Branch) |
-| `<a-o>` | auch Nicht-Claude-Worktrees anzeigen |
+| `<a-o>` | zusätzlich handgemachte Worktrees anzeigen |
 
 ## Commands
 
@@ -66,7 +73,7 @@ require("claude-worktree").setup({
     launch_on_create = true,     -- nach dem Anlegen direkt eine Session starten
     claude_cmd = "claude",
     terminal = { win = { position = "float", width = 0.9, height = 0.9, border = "rounded" } },
-    include_other = false,       -- auch Worktrees außerhalb von .claude/worktrees listen
+    include_other = false,       -- zusätzlich handgemachte Worktrees listen (Root ist immer dabei)
 })
 ```
 
